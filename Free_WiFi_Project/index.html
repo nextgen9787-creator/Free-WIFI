@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Name Page</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(120deg, #1d2671, #c33764);
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            width: 100%;
+            max-width: 420px;
+            padding: 30px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            color: #222;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid #bbb;
+            outline: none;
+        }
+
+        button {
+            margin-top: 18px;
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #fff;
+            background: #c33764;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #secondPage {
+            display: none;
+        }
+
+        img {
+            margin-top: 20px;
+            width: 100%;
+            height: auto;
+            border-radius: 14px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container" id="firstPage">
+        <h2>What is Your Name?</h2>
+        <input type="text" id="nameInput" placeholder="Enter your name">
+        <button onclick="goNext()">Enter</button>
+    </div>
+
+    <div class="container" id="secondPage">
+        <h2 id="helloText"></h2>
+        <img src="Gorilla.jpg" alt="Gorilla Image">
+    </div>
+
+    <script>
+        function goNext() {
+            const name = document.getElementById("nameInput").value.trim();
+
+            if (!name) {
+                alert("Please enter your name");
+                return;
+            }
+
+            // Urdu text before name, name in the middle, Urdu text after
+            document.getElementById("helloText").innerText =
+                "پین یکا " + name + " — اپنا لووا";
+
+            document.getElementById("firstPage").style.display = "none";
+            document.getElementById("secondPage").style.display = "block";
+        }
+    </script>
+
+
+
+</body>
+
+</html>
